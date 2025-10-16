@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Tracker Form</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons (optional for better UI) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            min-height: 100vh;
+            background: #f4f8fb;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #333;
+        }
+        .navbar {
+            border-radius: 0 0 1rem 1rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+            background: linear-gradient(135deg, #003366 0%, #336699 100%) !important;
+        }
+        .navbar-brand img {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-radius: 8px;
+        }
+        .navbar-nav .btn,
+        .navbar-nav .btn:visited {
+            color: #fff !important;
+            border-color: #fff !important;
+            background: transparent !important;
+        }
+        .navbar-nav .btn.active,
+        .navbar-nav .btn:active,
+        .navbar-nav .btn:hover {
+            background: #fff !important;
+            color: #003366 !important;
+            border-color: #fff !important;
+        }
+        .btn-outline-danger {
+            color: #fff !important;
+            border-color: #fff !important;
+        }
+        .btn-outline-danger:hover,
+        .btn-outline-danger:active {
+            background: #ff4d4d !important;
+            color: #fff !important;
+            border-color: #ff4d4d !important;
+        }
+        .card {
+            background-color: rgba(255, 255, 255, 0.97);
+            border-radius: 18px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.13);
+            border: none;
+        }
+        .form-label {
+            font-weight: 500;
+            color: #003366;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #003366 0%, #336699 100%);
+            border: none;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        .btn-primary:hover, .btn-primary:focus {
+            background: linear-gradient(135deg, #336699 0%, #003366 100%);
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #4facfe;
+            box-shadow: 0 0 0 0.2rem rgba(79, 172, 254, 0.15);
+        }
+        .display-5 {
+            color: #003366;
+            font-weight: 700;
+        }
+        .card-title {
+            color: #00509e;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Styled Bootstrap Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm mb-4">
+      <div class="container-fluid">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+            <img src="{{ url_for('static', filename='iqvia-logo.png') }}" alt="IQVIA Logo" style="height:36px;vertical-align:middle;margin-right:10px;">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="btn btn-outline-primary mx-1 {% if request.endpoint == 'developer_form' %}active{% endif %}" href="{{ url_for('developer_form') }}"><i class="bi bi-code-slash"></i> Developer Form</a>
+            </li>
+            <li class="nav-item">
+              <a class="btn btn-outline-danger mx-1" href="{{ url_for('logout') }}"><i class="bi bi-box-arrow-right"></i> Logout</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-xl-8">
+                <div class="text-center mb-4">
+                    <h1 class="display-5 fw-bold">Developer Tracker</h1>
+                    <p class="text-dark">Fill out the form below to submit your development progress</p>
+                </div>
+                <div class="card shadow p-4">
+                    <div class="card-body">
+                        <h5 class="card-title text-center mb-4">Developer Tracker Details</h5>
+                        <form method="POST" action="/">
+                            <!-- Row 1 -->
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="projectId" class="form-label">Project ID</label>
+                                    <input type="text" class="form-control" id="projectId" name="projectId" placeholder="Enter Project ID" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="projectName" class="form-label">Project Name</label>
+                                    <input type="text" class="form-control" id="projectName" name="projectName" placeholder="Enter Project Name" required>
+                                </div>
+                            </div>
+                            <!-- Row 2 -->
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="moduleName" class="form-label">Module Name</label>
+                                    <select class="form-select" id="moduleName" name="moduleName" required>
+                                        <option value="" disabled selected>Select Module</option>
+                                        <option value="Audit Management">Audit Management</option>
+                                        <option value="Complaint Management">Complaint Management</option>
+                                        <option value="Deviation Management">Deviation Management</option>
+                                        <option value="NC Management">NC Management</option>
+                                        <option value="Event Management">Event Management</option>
+                                        <option value="Risk Management">Risk Management</option>
+                                        <option value="CAPA Management">CAPA Management</option>
+                                        <option value="Document Management">Document Management</option>
+                                        <option value="Postmarket Surveillance">Postmarket Surveillance</option>
+                                        <option value="OOS Management">OOS Management</option>
+                                        <option value="Supplier Quality Management">Supplier Quality Management</option>
+                                        <option value="Supplier Management">Supplier Management</option>
+                                        <option value="SmartSolve Reporting and Analytics">SmartSolve Reporting and Analytics</option>
+                                        <option value="Change Management">Change Management</option>
+                                        <option value="Inspection Management">Inspection Management</option>
+                                        <option value="Quality Portal">Quality Portal</option>
+                                        <option value="Training Management">Training Management</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="developerName" class="form-label">Developer Name</label>
+                                    <input type="text" class="form-control" id="developerName" name="developerName" placeholder="Enter Developer Name" required>
+                                </div>
+                            </div>
+                            <!-- Row 3 -->
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="iteration" class="form-label">Iteration</label>
+                                    <select class="form-select" id="iteration" name="iteration" required onchange="toggleBugFields()">
+                                        <option value="" disabled selected>Select Iteration</option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="configCount" class="form-label">Config Count</label>
+                                    <input type="number" class="form-control" id="configCount" name="configCount" placeholder="Enter Config Count" required>
+                                </div>
+                            </div>
+                            <!-- Bug Fields -->
+                            <div id="bugFields" class="row g-3 mb-3">
+                                <div class="col-md-4">
+                                    <label for="bugCount" class="form-label">Bug Count</label>
+                                    <input type="number" class="form-control" id="bugCount" name="bugCount" placeholder="Enter Bug Count">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="bugsFixed" class="form-label">Bugs Fixed</label>
+                                    <input type="number" class="form-control" id="bugsFixed" name="bugsFixed" placeholder="Enter Bugs Fixed">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="bugsRejected" class="form-label">Bugs Rejected</label>
+                                    <input type="number" class="form-control" id="bugsRejected" name="bugsRejected" placeholder="Enter Bugs Rejected">
+                                </div>
+                            </div>
+                            <!-- Row 4 -->
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="startDate" class="form-label">Start Date</label>
+                                    <input type="date" class="form-control" id="startDate" name="startDate" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="endDate" class="form-label">End Date</label>
+                                    <input type="date" class="form-control" id="endDate" name="endDate" required>
+                                </div>
+                            </div>
+                            <!-- Unit Test Status -->
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="UnitTestDoc" class="form-label">Unit Test Status</label>
+                                    <select class="form-select" id="UnitTestDoc" name="UnitTestDoc" required>
+                                        <option value="Completed">Completed</option>
+                                        <option value="Pending">Pending</option>
+                                        <option value="Not Started">Not Started</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <!-- Submit and Reset Buttons -->
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary btn-lg me-2">Submit</button>
+                                <button type="reset" class="btn btn-secondary btn-lg">Reset</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script>
+        function toggleBugFields() {
+            const iteration = document.getElementById('iteration').value;
+            const bugFields = document.getElementById('bugFields');
+            const bugCount = document.getElementById('bugCount');
+            const bugsFixed = document.getElementById('bugsFixed');
+            const bugsRejected = document.getElementById('bugsRejected');
+
+            if (iteration === '1') {
+                bugFields.style.display = 'none';
+                bugCount.value = 0;
+                bugsFixed.value = 0;
+                bugsRejected.value = 0;
+            } else {
+                bugFields.style.display = 'flex';
+                bugCount.value = '';
+                bugsFixed.value = '';
+                bugsRejected.value = '';
+            }
+        }
+
+        // Initialize the bug fields on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            toggleBugFields();
+        });
+    </script>
+</body>
+</html>
